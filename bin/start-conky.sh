@@ -1,0 +1,1 @@
+/home/jose/dotfiles/bin/start-conky.sh
