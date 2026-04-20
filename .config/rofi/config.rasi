@@ -1,0 +1,25 @@
+@theme "/usr/share/rofi/themes/gruvbox-dark-soft.rasi"
+window {
+    width: 30%;
+    border-radius: 10px;
+}
+
+listview {
+    lines: 4;           /* 🔥 SOLO muestra 4 opciones */
+    spacing: 4px;
+    dynamic: true;      /* 🔥 ajusta el tamaño automáticamente */
+}
+
+element {
+    padding: 6px;
+    border-radius: 12px;
+}
+
+mainbox {
+    padding: 6px;
+}
+
+inputbar {
+    padding: 6px;
+    border-radius: 15px;
+}

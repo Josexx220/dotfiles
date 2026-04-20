@@ -1,0 +1,14 @@
+@theme "/usr/share/rofi/themes/gruvbox-dark-soft.rasi"
+
+window {
+    width: 45%;
+    border-radius: 10px;
+}
+
+inputbar {
+    border-radius: 18px;
+}
+
+element {
+    border-radius: 14px;
+}

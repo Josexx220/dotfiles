@@ -1,1 +1,37 @@
-/home/jose/dotfiles/bin/powermenu
+#!/bin/bash
+
+# Menu simple (sin emojis para evitar problemas de match)
+choice=$(printf "Bloquear\nReiniciar\nApagar\nCerrar sesión\n" | rofi -dmenu -i -p "Power")
+
+# Si apretás ESC o no elegís nada
+[ -z "$choice" ] && exit 0
+
+case "$choice" in
+  "Bloquear")
+    command -v i3lock >/dev/null 2>&1 && i3lock || notify-send "Powermenu" "i3lock no está instalado"
+    ;;
+  "Cerrar sesión")
+    i3-msg exit
+    ;;
+  "Reiniciar")
+    # 1) systemd/logind (sin pedir contraseña si está permitido)
+    if command -v systemctl >/dev/null 2>&1; then
+      systemctl reboot
+    elif command -v loginctl >/dev/null 2>&1; then
+      loginctl reboot
+    else
+      # 2) alternativa clásica (puede pedir contraseña)
+      reboot
+    fi
+    ;;
+  "Apagar")
+    if command -v systemctl >/dev/null 2>&1; then
+      systemctl poweroff
+    elif command -v loginctl >/dev/null 2>&1; then
+      loginctl poweroff
+    else
+      poweroff
+    fi
+    ;;
+esac
+

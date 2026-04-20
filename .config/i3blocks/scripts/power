@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# Click izquierdo abre el menú
+if [ "$BLOCK_BUTTON" = "1" ]; then
+  ~/.local/bin/powermenu
+  fi
+
+  # Texto del "botón"
+  echo "⏻"
+  

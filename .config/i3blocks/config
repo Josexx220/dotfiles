@@ -1,0 +1,86 @@
+##########################################################
+# i3blocks config file — José Manuel (versión estable)
+##########################################################
+
+separator_block_width=15
+markup=none
+
+
+##########################################################
+# VOLUMEN (funciona sin scripts externos)
+##########################################################
+[volume]
+label=VOL
+command=sh -c 'S=alsa_output.pci-0000_00_1b.0.analog-stereo; M=$(pactl get-sink-mute "$S" | awk "{print \$2}"); V=$(pactl get-sink-volume "$S" | grep -o "[0-9]\\+%" | head -n1 | tr -d "%"); [ -z "$V" ] && V=0; [ "$V" -gt 100 ] 2>/dev/null && V=100; [ "$M" = "yes" ] && echo "MUTE" || echo "$V%"; case "$BLOCK_BUTTON" in 1) (command -v pavucontrol >/dev/null && pavucontrol) || xterm -e alsamixer ;; 2|3) pactl set-sink-mute "$S" toggle ;; 4) pactl set-sink-volume "$S" +5% ;; 5) pactl set-sink-volume "$S" -5% ;; esac'
+interval=1
+
+##########################################################
+# MEMORIA RAM
+##########################################################
+[memory]
+label=MEM
+separator=false
+interval=30
+
+[memory]
+label=SWAP
+instance=swap
+separator=false
+interval=30
+
+
+##########################################################
+# DISCO
+##########################################################
+[disk]
+label=HOME
+interval=30
+
+
+##########################################################
+# RED / WIFI
+##########################################################
+[iface]
+color=#00FF00
+interval=10
+separator=false
+
+[wifi]
+label=WIFI
+interval=10
+separator=false
+
+[bandwidth]
+interval=5
+
+
+##########################################################
+# CPU
+##########################################################
+[cpu_usage]
+label=CPU
+interval=10
+min_width=CPU 100.00%
+
+[load_average]
+label=LOAD
+interval=10
+
+
+##########################################################
+# BATERÍA
+##########################################################
+[bateria]
+command=acpi -b | awk -F', ' '{gsub("%","",$2); if ($0 ~ /Charging/) st="Cargando"; else if ($0 ~ /Discharging/) st="Descargando"; else st="Completa"; print "Bat " $2 "% (" st ")"}'
+interval=30
+
+interval=30
+
+
+##########################################################
+# FECHA - HORA
+##########################################################
+[time]
+command=sh -c "date '+%d-%m-%Y %H:%M:%S'"
+interval=1
+

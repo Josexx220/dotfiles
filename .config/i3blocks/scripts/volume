@@ -1,0 +1,19 @@
+#!/bin/bash
+
+STEP="${STEP:-5}"
+
+case "$BLOCK_BUTTON" in
+  1) pactl set-sink-mute @DEFAULT_SINK@ toggle ;;   # click izquierdo
+  3) command -v pavucontrol >/dev/null 2>&1 && pavucontrol ;; # click derecho (si existe)
+  4) pactl set-sink-volume @DEFAULT_SINK@ +"$STEP"% ;; # rueda arriba
+  5) pactl set-sink-volume @DEFAULT_SINK@ -"${STEP}"% ;; # rueda abajo
+esac
+
+VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | head -n1 | awk '{print $5}')
+MUTE=$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}')
+
+if [ "$MUTE" = "yes" ]; then
+  echo "VOL MUTE"
+else
+  echo "VOL $VOL"
+fi
